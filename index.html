@@ -18,7 +18,8 @@ let scenario='ランダム',mood='ランダム',level='ランダム',turn=0,hist
 const firstNames=['陽菜','結衣','莉子','美咲','葵','凛','さくら','愛','優奈','七海','琴音','真央','紗良','彩花','花音','千尋','杏','遥','楓','心春'];
 const lastNames=['藤崎','佐藤','高橋','田中','小林','伊藤','渡辺','山本','中村','加藤','吉田','松本','井上','木村','林','清水','斎藤','森','池田','橋本'];
 const grades=['新高校1年生','新高校2年生','新高校3年生'];
-const currentGrade={'新高校1年生':'現在：中学3年生','新高校2年生':'現在：高校1年生','新高校3年生':'現在：高校2年生'};\nlet gradeDeck=[];function pickGrade(){if(!gradeDeck.length){gradeDeck=[...grades].sort(()=>Math.random()-.5);}return gradeDeck.pop();}
+const currentGrade={'新高校1年生':'現在：中学3年生','新高校2年生':'現在：高校1年生','新高校3年生':'現在：高校2年生'};
+let gradeDeck=[];function pickGrade(){if(!gradeDeck.length){gradeDeck=[...grades].sort(()=>Math.random()-.5);}return gradeDeck.pop();}
 const temper=['教育熱心で情報収集に積極的','慎重で、まずは内容をよく知りたい','忙しく、要点だけ手短に聞きたい','親しみやすく話しやすい','少し警戒心があり、勧誘には慎重','質問が多く、納得してから判断したい','本人の自主性を大切にしている','費用や通塾負担が気になっている','受験についてまだ漠然としている','他塾も比較検討している','総合型選抜に関心があるが、仕組みはよく知らない','成績や進路に不安があり、相談先を探している'];
 const situations=['説明会に申し込んだが、塾のことはまだよく知らない','資料を見て興味を持ったものの、入塾は未検討','子どもが自分で申し込んだので、詳しい内容を把握していない','受験準備を始めたいが、何から始めるべきか迷っている','学校の勉強と両立できるか心配している','家族で進路について話し始めたところ'];
 function pick(a){return a[Math.floor(Math.random()*a.length)]}function generatePersona(refresh=false){persona={name:pick(lastNames)+pick(firstNames),grade:pickGrade(),temper:pick(temper),situation:pick(situations)};document.getElementById('personaPreview').innerHTML='<b>'+persona.grade+'（'+currentGrade[persona.grade]+'）・'+persona.name+'さん</b>'+((scenario==='資料請求後のフォロー'||scenario==='ランダム')?'<br><span style="color:#77819b">保護者の性格・家庭状況は非表示（会話で探ってください）</span>':'<br>保護者の性格：'+persona.temper+'<br>家庭状況：'+persona.situation)+(refresh?' <span style="color:#3157d5">（新しく生成）</span>':'');return persona}document.querySelectorAll('.chips').forEach(group=>group.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{group.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(group.id==='scenarios'){scenario=b.dataset.v;generatePersona();}if(group.id==='moods')mood=b.dataset.v;if(group.id==='levels')level=b.dataset.v;}));generatePersona();function show(id,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('show'));document.getElementById(id).classList.add('show');document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(btn)btn.classList.add('active');else document.querySelectorAll('.tab')[id==='setup'?0:id==='call'?1:2].classList.add('active')}
@@ -42,4 +43,8 @@ function send(){let v=document.getElementById('reply').value.trim();if(!v)return
    document.querySelector('#reply').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send();}});
    document.querySelector('#review .primary').addEventListener('click',saveReview);
  });
+
+window.addEventListener('error', function(e){
+  console.error('WASEDA CALL LAB script error:', e.message, e.filename, e.lineno);
+});
 </script></body></html>
